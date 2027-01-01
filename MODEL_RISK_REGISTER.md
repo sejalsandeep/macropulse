@@ -5,3 +5,14 @@ Evidence: Annual report p.298 (consolidated): net USD exposure Rs 842,961 mn, ab
 Hedges: treatment in the Rs 900 crore figure not confirmed
 Status: currency confirmed; hedge treatment open
 To verify: exchange rate on RBI website
+Cross-check: INR 842,961 million / 94.65
+= USD 8.906 billion.
+
+Implied sensitivity: INR 890.6 crore
+per INR 1 depreciation.
+
+This broadly supports management's
+INR 900 crore estimate.
+
+Hedge treatment remains unresolved.
+Direct RBI/FBIL rate verification pending.
