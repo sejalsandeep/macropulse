@@ -16,3 +16,18 @@ INR 900 crore estimate.
 
 Hedge treatment remains unresolved.
 Direct RBI/FBIL rate verification pending.
+### Fuel Procurement Mix Uncertainty
+
+Risk: Exact domestic and international fuel
+purchase shares have not been verified.
+
+Impact: Estimated fuel sensitivities may
+differ from actual company exposure.
+
+Mitigation: Test multiple procurement
+expense weights rather than relying on
+a single assumption.
+
+Confidence: Low
+
+Status: Open
