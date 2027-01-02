@@ -68,3 +68,48 @@ def liquidity_stress(
         "current_ratio": current_ratio,
         "cash_path": cash_path
     }
+def liquidity_risk_indicators(liquidity, minimum_cash):
+
+    closing_cash = liquidity["closing_cash"]
+    monthly_burn = liquidity["monthly_cash_burn"]
+    cash_path = liquidity["cash_path"]
+
+    cash_headroom = closing_cash - minimum_cash
+
+    if closing_cash <= 0:
+        cash_runway = 0
+    elif monthly_burn > 0:
+        cash_runway = closing_cash / monthly_burn
+    else:
+        cash_runway = None
+
+    if cash_headroom <= 0:
+        months_to_buffer = 0
+    elif monthly_burn > 0:
+        months_to_buffer = cash_headroom / monthly_burn
+    else:
+        months_to_buffer = None
+
+    first_breach = None
+
+    for quarter, cash in enumerate(cash_path):
+        if cash <= minimum_cash:
+            first_breach = quarter
+            break
+
+    minimum_projected_cash = min(cash_path)
+
+    buffer_shortfall = max(
+        0, minimum_cash - minimum_projected_cash
+    )
+
+    funding_gap = max(0, -minimum_projected_cash)
+
+    return {
+        "cash_runway": cash_runway,
+        "cash_headroom": cash_headroom,
+        "months_to_buffer": months_to_buffer,
+        "first_breach": first_breach,
+        "buffer_shortfall": buffer_shortfall,
+        "funding_gap": funding_gap
+    }

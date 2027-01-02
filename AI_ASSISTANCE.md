@@ -12,3 +12,7 @@ default scenario outputs with expected results.
 
 Independent reconstruction and code review are
 planned before final project completion.
+## Liquidity Risk Indicators
+
+AI assisted with implementing the liquidity indicator
+functions, dashboard integration and documentation.

@@ -46,3 +46,10 @@ loss following higher ticket prices.
 
 Classification: Illustrative assumption, not an
 empirically estimated company parameter.
+## Liquidity Risk Threshold
+
+Implemented an adjustable minimum free cash buffer
+with an illustrative default of INR 30000 crore.
+
+The threshold is not based on an official
+IndiGo liquidity policy.

@@ -229,9 +229,79 @@ n.metric(
 
 st.subheader("Four-Quarter Liquidity Stress Path")
 
+from src.indigo_liquidity_model import liquidity_risk_indicators
+
+minimum_cash = st.sidebar.slider(
+    "Minimum free cash buffer (INR crore)",
+    min_value=0,
+    max_value=60000,
+    value=30000,
+    step=500
+)
+
+risk = liquidity_risk_indicators(
+    liquidity,
+    minimum_cash
+)
+
 st.line_chart({
-    "Projected Free Cash": liquidity["cash_path"]
+    "Projected Free Cash": liquidity["cash_path"],
+    "Minimum Cash Buffer": [
+        minimum_cash
+    ] * len(liquidity["cash_path"])
 })
+
+st.subheader("Liquidity Risk Indicators")
+
+col1, col2, col3 = st.columns(3)
+
+runway = risk["cash_runway"]
+buffer_months = risk["months_to_buffer"]
+
+col1.metric(
+    "Cash Runway (Months)",
+    f"{runway:.2f}" if runway is not None
+    else "No recurring burn"
+)
+
+col2.metric(
+    "Cash Headroom",
+    f"₹{risk['cash_headroom']:,.2f} cr"
+)
+
+col3.metric(
+    "Months Until Buffer Breach",
+    f"{buffer_months:.2f}"
+    if buffer_months is not None
+    else "No recurring burn"
+)
+
+if risk["first_breach"] is not None:
+    st.error(
+        f"Liquidity warning: Minimum cash buffer "
+        f"reached or breached in Q{risk['first_breach']}."
+    )
+else:
+    st.success(
+        "No minimum cash buffer breach within "
+        "the four-quarter scenario."
+    )
+
+st.metric(
+    "Maximum Buffer Shortfall",
+    f"₹{risk['buffer_shortfall']:,.2f} cr"
+)
+
+st.metric(
+    "Estimated Funding Gap",
+    f"₹{risk['funding_gap']:,.2f} cr"
+)
+
+st.caption(
+    "Minimum cash buffer is an illustrative assumption. "
+    "Runway estimates start at the end of the first "
+    "stressed quarter and assume constant recurring burn."
+)
 
 st.caption(
     "Quarter 0 represents reported free cash. "
