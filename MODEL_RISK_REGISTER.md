@@ -31,3 +31,35 @@ a single assumption.
 Confidence: Low
 
 Status: Open
+### Fuel Pass-through Uncertainty
+
+Risk: Historical yield growth cannot be
+attributed exclusively to fuel cost recovery.
+
+Impact: Using historical yield growth to
+forecast fuel recovery may overestimate
+future profitability.
+
+Mitigation: Test 0%, 50% and 100%
+fuel cost recovery scenarios.
+
+Demand response must be modelled separately.
+
+Confidence: Low
+
+Status: Open
+### Passenger Demand Elasticity Risk
+
+Risk: IndiGo-specific demand elasticity has not
+been independently estimated.
+
+Base assumption: -0.5
+
+Impact: Incorrect elasticity assumptions can
+materially change projected revenue and PBT.
+
+Mitigation: Test multiple elasticity values
+through the interactive dashboard.
+
+Status: Open
+Confidence: Low

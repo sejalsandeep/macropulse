@@ -39,3 +39,12 @@ not an actual quarterly forecast.
   fuel procurement share.
 - Used weighted sensitivity analysis to
   address incomplete financial disclosures.
+  ## Passenger Revenue Analysis
+
+- Understood RPK, load factor and yield.
+- Decomposed passenger revenue growth into
+  traffic and yield effects.
+- Distinguished mathematical relationships
+  from causal business relationships.
+- Understood limitations of estimating
+  fuel cost pass-through from historical data.
