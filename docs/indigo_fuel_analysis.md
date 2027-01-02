@@ -70,3 +70,82 @@ Additional fuel expense:
 
 Assumes unchanged fuel consumption and
 no commodity hedging benefit.
+## 6. Passenger Revenue and Fuel Pass-through
+
+Source: S002 - IndiGo Q2 FY27 results.
+
+| Metric | Q2 FY26 | Q2 FY27 |
+|---|---:|---:|
+| ASK (billion) | 41.2 | 40.8 |
+| RPK (billion) | 34.0 | 32.8 |
+| Load factor (%) | 82.5 | 80.3 |
+| Yield (INR/km) | 4.69 | 6.30 |
+
+### Passenger Revenue Decomposition
+
+Previous revenue = 34.0 * 4.69 * 100
+= INR 15946 crore
+
+Current revenue = 32.8 * 6.30 * 100
+= INR 20664 crore
+
+Traffic effect:
+(32.8 - 34.0) * 4.69 * 100
+= -562.8 crore
+
+Yield effect:
+32.8 * (6.30 - 4.69) * 100
+= +5280.8 crore
+
+Net revenue increase = 4718 crore
+
+These calculations are approximate because
+reported RPK and yield figures are rounded.
+
+### Interpretation
+
+Higher passenger yield offset the negative
+revenue impact of lower passenger traffic.
+
+However, the increase in yield cannot be
+attributed entirely to fuel cost recovery.
+
+Route mix, demand, competitive pricing and
+fuel surcharges may all influence yield.
+
+Historical revenue decomposition does not
+establish a causal fuel pass-through rate.
+## 7. Demand-Adjusted Fuel Stress Testing
+
+Baseline quarterly fuel expense: INR 9966.8 crore
+Baseline passenger revenue: INR 20652.2 crore
+Baseline load factor: 80.3%
+
+### Base Scenario
+
+Domestic fuel expense share: 70%
+International fuel expense share: 30%
+Domestic fuel price shock: 10%
+International INR fuel price shock: 20%
+Target fuel recovery: 50%
+Demand elasticity: -0.5
+
+### Model Results
+
+Weighted fuel shock: 13%
+Additional fuel expense: INR 1295.68 crore
+Required fare increase: 3.14%
+Passenger traffic change: -1.57%
+Passenger revenue impact: INR 313.76 crore
+PBT impact: INR -981.92 crore
+
+### Interpretation
+
+Higher ticket prices may reduce passenger traffic,
+limiting the actual recovery of additional fuel costs.
+
+Target cost recovery should therefore not be treated
+as the realised cost recovery.
+
+The model assumes constant capacity, fuel consumption,
+route mix and other expenses.
