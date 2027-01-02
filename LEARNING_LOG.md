@@ -60,3 +60,13 @@ not an actual quarterly forecast.
   and payment timing affect liquidity.
 - Distinguished reported financial data from model
   assumptions and calculated outputs.
+  ## Model Unit Testing
+
+Implemented eight automated tests covering fuel risk,
+FX risk, integrated stress testing, baseline PBT,
+liquidity calculations and buffer breach detection.
+
+Result: All eight unit tests passed.
+
+Unit testing verifies calculation correctness.
+It does not establish real-world forecasting accuracy.
