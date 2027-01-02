@@ -63,3 +63,13 @@ through the interactive dashboard.
 
 Status: Open
 Confidence: Low
+### Integrated FX Exposure Risk
+
+Historical FX sensitivity may not reflect
+current net liabilities or hedging positions.
+
+Combined operating and accounting impacts
+assume no exposure overlap.
+
+Confidence: Low
+Status: Open
