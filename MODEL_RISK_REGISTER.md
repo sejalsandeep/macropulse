@@ -73,3 +73,16 @@ assume no exposure overlap.
 
 Confidence: Low
 Status: Open
+## Liquidity Model Risk
+
+The model uses historical cash flow averages and
+simplified incremental cash conversion assumptions.
+
+Deferred supplier payments are not tracked across
+future quarters.
+
+Recurring stress assumptions may overstate or
+understate actual liquidity deterioration.
+
+Mitigation: disclose assumptions, test alternative
+scenarios and validate against future results.

@@ -48,3 +48,15 @@ not an actual quarterly forecast.
   from causal business relationships.
 - Understood limitations of estimating
   fuel cost pass-through from historical data.
+  ## Liquidity Stress Testing
+
+- Understood the difference between accounting profit
+  and actual cash flow.
+- Learned why restricted cash is excluded from
+  available liquidity.
+- Calculated quarterly cash generation using
+  consolidated cash flow statement data.
+- Understood how fuel price shocks, demand elasticity
+  and payment timing affect liquidity.
+- Distinguished reported financial data from model
+  assumptions and calculated outputs.

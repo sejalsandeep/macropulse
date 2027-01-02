@@ -166,3 +166,83 @@ st.caption(
     "exposures. FX accounting losses are not "
     "necessarily immediate cash outflows."
 )
+from src.indigo_liquidity_model import liquidity_stress
+
+st.sidebar.header("Liquidity Assumptions")
+
+revenue_collection = st.sidebar.slider(
+    "Incremental revenue cash collection (%)",
+    0, 100, 100
+)
+
+fuel_payment = st.sidebar.slider(
+    "Incremental fuel cost paid in cash (%)",
+    0, 100, 100
+)
+
+fx_cash_settlement = st.sidebar.slider(
+    "Illustrative one-off FX cash settlement (%)",
+    0, 100, 0
+)
+
+liquidity = liquidity_stress(
+    result["revenue_impact"],
+    result["fuel_cost_change"],
+    fx_impact,
+    revenue_collection / 100,
+    fuel_payment / 100,
+    fx_cash_settlement / 100
+)
+
+st.divider()
+
+st.header("Liquidity Stress Testing")
+
+j, k, l = st.columns(3)
+
+j.metric(
+    "Opening Free Cash",
+    f"₹{liquidity['opening_cash']:,.2f} cr"
+)
+
+k.metric(
+    "Stressed Quarterly Cash Flow",
+    f"₹{liquidity['stressed_cash_flow']:,.2f} cr"
+)
+
+l.metric(
+    "Estimated Closing Free Cash",
+    f"₹{liquidity['closing_cash']:,.2f} cr"
+)
+
+m, n = st.columns(2)
+
+m.metric(
+    "Recurring Monthly Cash Burn",
+    f"₹{liquidity['monthly_cash_burn']:,.2f} cr"
+)
+
+n.metric(
+    "Reported Current Ratio",
+    f"{liquidity['current_ratio']:.2f}x"
+)
+
+st.subheader("Four-Quarter Liquidity Stress Path")
+
+st.line_chart({
+    "Projected Free Cash": liquidity["cash_path"]
+})
+
+st.caption(
+    "Quarter 0 represents reported free cash. "
+    "Subsequent quarters assume recurring stress "
+    "and no new financing. FX cash settlement "
+    "is treated as a one-off scenario assumption."
+)
+
+st.warning(
+    "Cash flow is estimated using H1 FY27 averages. "
+    "This is not a full cash flow forecast. "
+    "Future debt maturities, working capital changes "
+    "and FX payment schedules are not fully modelled."
+)
